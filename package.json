@@ -1,0 +1,105 @@
+{
+  "name": "dory-coding-assistant",
+  "displayName": "Dory Coding Assistant",
+  "description": "Sidebar coding assistant with auth, memory, and vector retrieval.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:dory.sidebarView",
+    "onCommand:dory.setApiKey",
+    "onCommand:dory.logout",
+    "onCommand:dory.clearChat"
+  ],
+  "main": "dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dory",
+          "title": "Dory",
+          "icon": "resources/dory.svg"
+        }
+      ]
+    },
+    "views": {
+      "dory": [
+        {
+          "id": "dory.sidebarView",
+          "name": "Coding Assistant",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dory.setApiKey",
+        "title": "Dory: Set OpenAI API Key"
+      },
+      {
+        "command": "dory.logout",
+        "title": "Dory: Logout"
+      },
+      {
+        "command": "dory.clearChat",
+        "title": "Dory: Clear Chat"
+      }
+    ],
+    "configuration": {
+      "title": "Dory",
+      "properties": {
+        "dory.rollingWindowSize": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Number of recent user+assistant message pairs included in the prompt."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run test && npm run build",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.11",
+    "@types/vscode": "^1.95.0",
+    "@types/ws": "^8.5.14",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "p-retry": "^6.2.1",
+    "pg": "8.11.5",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.8.0",
+    "uuid": "^11.0.3",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  }
+}

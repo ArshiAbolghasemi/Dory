@@ -4,3 +4,8 @@
 
 # LangGraph
 .langgraph_api/
+node_modules/
+dist/
+*.vsix
+*.sqlite
+.env
