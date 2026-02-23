@@ -1,0 +1,141 @@
+:root {
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--vscode-editor-background) 95%, var(--vscode-focusBorder) 5%) 0%,
+    var(--vscode-editor-background) 100%
+  );
+}
+
+.layout {
+  padding: var(--space-3);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+h1 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.form,
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  border-radius: var(--radius);
+  border: 1px solid var(--vscode-input-border);
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  padding: 8px 10px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  border: 1px solid transparent;
+}
+
+button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.auth-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.auth-actions button {
+  flex: 1;
+}
+
+.chat-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.bubble {
+  border-radius: var(--radius);
+  border: 1px solid var(--vscode-panel-border);
+  padding: var(--space-2);
+}
+
+.bubble.user {
+  background: color-mix(in srgb, var(--vscode-button-background) 18%, transparent);
+}
+
+.bubble.assistant {
+  background: color-mix(in srgb, var(--vscode-editorInfo-foreground) 12%, transparent);
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: 6px;
+}
+
+.content {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--vscode-foreground);
+}
+
+.error {
+  margin: 0;
+  color: var(--vscode-errorForeground);
+  font-size: 12px;
+}
